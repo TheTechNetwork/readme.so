@@ -29,7 +29,7 @@ describe('<CustomSection />', () => {
   it('should open the modal when the button is clicked', async () => {
     render(<CustomSection {...defaultProps} />)
 
-    userEvent.click(screen.getByText('Custom Section'))
+    await userEvent.click(screen.getByText('Custom Section'))
 
     await screen.findByText('New Custom Section')
     expect(screen.getByPlaceholderText('Section Title')).toBeInTheDocument()
@@ -40,7 +40,7 @@ describe('<CustomSection />', () => {
   it('should disable Add Section button when title is empty', async () => {
     render(<CustomSection {...defaultProps} />)
 
-    userEvent.click(screen.getByText('Custom Section'))
+    await userEvent.click(screen.getByText('Custom Section'))
 
     await screen.findByText('Add Section')
     expect(screen.getByText('Add Section')).toBeDisabled()
@@ -49,10 +49,10 @@ describe('<CustomSection />', () => {
   it('should enable Add Section button when title is entered', async () => {
     render(<CustomSection {...defaultProps} />)
 
-    userEvent.click(screen.getByText('Custom Section'))
+    await userEvent.click(screen.getByText('Custom Section'))
 
     await screen.findByPlaceholderText('Section Title')
-    userEvent.type(screen.getByPlaceholderText('Section Title'), 'My Section')
+    await userEvent.type(screen.getByPlaceholderText('Section Title'), 'My Section')
 
     expect(screen.getByText('Add Section')).toBeEnabled()
   })
@@ -60,11 +60,11 @@ describe('<CustomSection />', () => {
   it('should add a custom section and close the modal', async () => {
     render(<CustomSection {...defaultProps} />)
 
-    userEvent.click(screen.getByText('Custom Section'))
+    await userEvent.click(screen.getByText('Custom Section'))
 
     await screen.findByPlaceholderText('Section Title')
-    userEvent.type(screen.getByPlaceholderText('Section Title'), 'My Section')
-    userEvent.click(screen.getByText('Add Section'))
+    await userEvent.type(screen.getByPlaceholderText('Section Title'), 'My Section')
+    await userEvent.click(screen.getByText('Add Section'))
 
     expect(defaultProps.setSelectedSectionSlugs).toHaveBeenCalled()
     expect(defaultProps.setFocusedSectionSlug).toHaveBeenCalledWith('custom-my-section')
@@ -79,10 +79,10 @@ describe('<CustomSection />', () => {
   it('should close the modal when Cancel is clicked', async () => {
     render(<CustomSection {...defaultProps} />)
 
-    userEvent.click(screen.getByText('Custom Section'))
+    await userEvent.click(screen.getByText('Custom Section'))
     await screen.findByText('New Custom Section')
 
-    userEvent.click(screen.getByText('Cancel'))
+    await userEvent.click(screen.getByText('Cancel'))
 
     await waitFor(() => {
       expect(screen.queryByText('New Custom Section')).not.toBeInTheDocument()
@@ -92,12 +92,12 @@ describe('<CustomSection />', () => {
   it('should submit the form when Enter key is pressed', async () => {
     render(<CustomSection {...defaultProps} />)
 
-    userEvent.click(screen.getByText('Custom Section'))
+    await userEvent.click(screen.getByText('Custom Section'))
 
     await screen.findByPlaceholderText('Section Title')
     const input = screen.getByPlaceholderText('Section Title')
 
-    userEvent.type(input, 'My Section{enter}')
+    await userEvent.type(input, 'My Section{enter}')
 
     expect(defaultProps.setSelectedSectionSlugs).toHaveBeenCalled()
     expect(defaultProps.setFocusedSectionSlug).toHaveBeenCalledWith('custom-my-section')

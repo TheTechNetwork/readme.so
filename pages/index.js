@@ -71,7 +71,7 @@ const Home = () => {
               <div className="flex justify-center mt-6">
                 <Link
                   href="/editor"
-                  className="inline-flex items-center px-8 py-3 font-medium text-xl bg-emerald-500 hover:bg-emerald-400 border border-transparent rounded-lg text-white shadow"
+                  className="inline-flex items-center px-8 py-3 font-medium text-xl bg-emerald-500 hover:bg-emerald-400 border border-transparent rounded-lg text-white shadow-sm"
                 >
                   Get Started
                 </Link>

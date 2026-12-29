@@ -14,7 +14,7 @@ describe('<SectionFilter />', () => {
     expect(container).toBeInTheDocument()
   })
 
-  it('should call the callBack function with updated filter query', () => {
+  it('should call the callBack function with updated filter query', async () => {
     render(<SectionFilter {...props} />)
 
     const input = screen.getByTestId('slugs-filter')
@@ -22,7 +22,7 @@ describe('<SectionFilter />', () => {
     expect(input).toHaveAttribute('type', 'text')
     expect(input).toHaveAttribute('placeholder', 'Search for a section')
 
-    userEvent.type(input, 'app')
+    await userEvent.type(input, 'app')
 
     expect(props.setSearchFilter).toHaveBeenCalledTimes(3)
     expect(props.setSearchFilter).toHaveBeenNthCalledWith(1, 'a')

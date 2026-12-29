@@ -70,7 +70,7 @@ const CustomSection = ({
               leaveFrom="opacity-100"
               leaveTo="opacity-0"
             >
-              <DialogBackdrop className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" />
+              <DialogBackdrop className="fixed inset-0 bg-gray-500/75 transition-opacity" />
             </TransitionChild>
 
             {/* This element is to trick the browser into centering the modal contents. */}
@@ -85,7 +85,7 @@ const CustomSection = ({
               leaveFrom="opacity-100 translate-y-0 sm:scale-100"
               leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
             >
-              <DialogPanel className="inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+              <DialogPanel className="inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden relative shadow-xl transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
                 <form onSubmit={addCustomSection}>
                   <div className="mt-3 text-center sm:mt-5">
                     <DialogTitle as="h3" className="text-lg leading-6 font-medium text-gray-900">
@@ -98,7 +98,7 @@ const CustomSection = ({
                         name="title"
                         id="title"
                         onChange={(e) => setTitle(e.target.value)}
-                        className="shadow-sm p-2 focus:outline-none focus:ring-2 focus:ring-emerald-400 block w-full sm:text-sm border border-gray-300 rounded-md"
+                        className="shadow-xs p-2 focus:outline-hidden focus:ring-2 focus:ring-emerald-400 block w-full sm:text-sm border border-gray-300 rounded-md"
                         placeholder="Section Title"
                         aria-label="Section title"
                       />
@@ -108,7 +108,7 @@ const CustomSection = ({
                 <div className="mt-5 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-3 sm:grid-flow-row-dense">
                   <button
                     type="button"
-                    className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-emerald-500 text-base font-medium text-white hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400 sm:col-start-2 sm:text-sm disabled:opacity-50"
+                    className="w-full inline-flex justify-center rounded-md border border-transparent shadow-xs px-4 py-2 bg-emerald-500 text-base font-medium text-white hover:bg-emerald-600 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400 sm:col-start-2 sm:text-sm disabled:opacity-50"
                     disabled={!title}
                     onClick={addCustomSection}
                   >
@@ -116,7 +116,7 @@ const CustomSection = ({
                   </button>
                   <button
                     type="button"
-                    className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400 sm:mt-0 sm:col-start-1 sm:text-sm"
+                    className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-xs px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400 sm:mt-0 sm:col-start-1 sm:text-sm"
                     onClick={() => setShowModal(false)}
                   >
                     Cancel
@@ -130,7 +130,7 @@ const CustomSection = ({
 
       <div className="mb-3">
         <button
-          className="flex items-center justify-center w-full h-full py-2 pl-3 pr-6 bg-white font-bold rounded-md shadow cursor-pointer hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400 transition-colors"
+          className="flex items-center justify-center w-full h-full py-2 pl-3 pr-6 bg-white font-bold rounded-md shadow-sm cursor-pointer hover:bg-gray-50 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400 transition-colors"
           type="button"
           onClick={() => setShowModal(true)}
         >

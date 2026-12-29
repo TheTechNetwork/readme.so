@@ -11,18 +11,18 @@ describe('editor page', () => {
     expect(container).toBeInTheDocument()
   })
 
-  it('should show DownloadModal component if showModal is true', () => {
+  it('should show DownloadModal component if showModal is true', async () => {
     global.URL.createObjectURL = jest.fn()
     render(<Editor />)
 
-    userEvent.click(screen.getByLabelText('Download Markdown'))
+    await userEvent.click(screen.getByLabelText('Download Markdown'))
     expect(screen.getByText('🎉')).toBeInTheDocument()
   })
 
-  it('should add section', () => {
+  it('should add section', async () => {
     render(<Editor />)
 
-    userEvent.click(screen.getByText(/FAQ/))
+    await userEvent.click(screen.getByText(/FAQ/))
     // selected sections
     expect(screen.getByText('FAQ', { selector: 'p' })).toBeInTheDocument()
     // sections to be selected

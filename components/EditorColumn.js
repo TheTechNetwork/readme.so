@@ -48,7 +48,7 @@ export const EditorColumn = ({ focusedSectionSlug, templates, setTemplates, them
 
   if (focusedSectionSlug === 'noEdit') {
     return (
-      <p className="text-sm text-emerald-500 max-w-[28rem] text-center mx-auto mt-10">
+      <p className="text-sm text-emerald-500 max-w-md text-center mx-auto mt-10">
         Select a section from the left sidebar to edit the contents
       </p>
     )
@@ -61,13 +61,13 @@ export const EditorColumn = ({ focusedSectionSlug, templates, setTemplates, them
           ref={textEditorRef}
           onChange={(e) => onEdit(e.target.value)}
           value={markdown}
-          className="full-screen rounded-sm border border-gray-500 w-full p-6 resize-none"
+          className="full-screen rounded-xs border border-gray-500 bg-white w-full p-6 resize-none"
         />
       ) : (
         MonacoEditor && (
           <MonacoEditor
             onMount={handleEditorDidMount}
-            wrapperClassName="rounded-sm border border-gray-500"
+            wrapperClassName="rounded-xs border border-gray-500"
             className="full-screen" // By default, it fully fits with its parent
             theme={theme}
             language="markdown"

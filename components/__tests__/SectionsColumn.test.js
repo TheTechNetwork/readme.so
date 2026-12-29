@@ -21,12 +21,12 @@ describe('<SectionsColumn />', () => {
     expect(container).toBeInTheDocument()
   })
 
-  it('should remove a selected section', () => {
+  it('should remove a selected section', async () => {
     render(<SectionsColumn {...props} />)
     const trashIcon = screen.getByAltText('Delete section')
 
     expect(trashIcon).toBeInTheDocument()
-    userEvent.click(trashIcon)
+    await userEvent.click(trashIcon)
     waitForElementToBeRemoved(trashIcon)
   })
 })

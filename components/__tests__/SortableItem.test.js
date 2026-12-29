@@ -17,23 +17,23 @@ describe('<SortableItem />', () => {
     expect(container).toBeInTheDocument()
   })
 
-  it('should set focused section slug when clicking', () => {
+  it('should set focused section slug when clicking', async () => {
     render(<SortableItem {...props} />)
-    userEvent.click(screen.getByText(/title/))
+    await userEvent.click(screen.getByText(/title/))
 
     expect(props.setFocusedSectionSlug).toHaveBeenCalledWith('title-and-description')
   })
 
-  it('should set focused section slug on keyup', () => {
+  it('should set focused section slug on keyup', async () => {
     render(<SortableItem {...props} />)
-    userEvent.type(screen.getByText(/title/), '{enter}')
+    await userEvent.type(screen.getByText(/title/), '{enter}')
 
     expect(props.setFocusedSectionSlug).toHaveBeenCalledWith('title-and-description')
   })
 
-  it('should call onDeleteSection when section is deleted', () => {
+  it('should call onDeleteSection when section is deleted', async () => {
     render(<SortableItem {...props} />)
-    userEvent.click(screen.getByLabelText('Delete section'))
+    await userEvent.click(screen.getByLabelText('Delete section'))
 
     expect(props.onDeleteSection).toHaveBeenCalledWith(expect.any(Object), 'title-and-description')
   })

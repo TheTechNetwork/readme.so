@@ -88,7 +88,7 @@ export function LanguageDropDown({ posts }) {
 
   return (
     <div className="relative inline-block group">
-      <button className="inline-flex items-center px-4 py-2 text-gray-800 rounded">
+      <button className="inline-flex items-center px-4 py-2 text-gray-800 rounded-sm">
         <span className="mr-1">
           <img src="language.svg" alt="language selector" className="w-auto h-10 mr-1" />
         </span>
@@ -113,7 +113,7 @@ export function LanguageDropDown({ posts }) {
         ))}
         <li className="">
           <a
-            className="block w-32 px-4 py-2 text-xs break-words whitespace-nowrap bg-gray-200 hover:bg-emerald-400"
+            className="block w-32 px-4 py-2 text-xs wrap-break-word whitespace-nowrap bg-gray-200 hover:bg-emerald-400"
             href="https://github.com/octokatherine/readme.so/issues/new"
             target="_blank"
             rel="noopener noreferrer"

@@ -1,6 +1,5 @@
 module.exports = {
-  testEnvironment: 'jsdom',
-  resetModules: true,
+  testEnvironment: '<rootDir>/jest.environment.js',
   restoreMocks: true,
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   testPathIgnorePatterns: ['<rootDir>/*.js', '<rootDir>/.next/', '<rootDir>/node_modules/'],
@@ -9,6 +8,9 @@ module.exports = {
   coveragePathIgnorePatterns: ['<rootDir>/.next/*'],
   transformIgnorePatterns: ['/node_modules/.+\\.css$'],
   transform: {
-    '^.+\\.[jt]sx?$': ['babel-jest', { presets: ['next/babel'] }],
+    '^.+\\.[jt]sx?$': [
+      'babel-jest',
+      { presets: [['next/babel', { 'preset-react': { runtime: 'automatic' } }]] },
+    ],
   },
 }

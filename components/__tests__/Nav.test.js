@@ -15,7 +15,7 @@ describe('<Nav />', () => {
     expect(container).toBeInTheDocument()
   })
 
-  it('should download markdown file when clicking on download button', () => {
+  it('should download markdown file when clicking on download button', async () => {
     const setShowModalStub = jest.fn()
     global.URL.createObjectURL = jest.fn()
     const blobSpy = jest.spyOn(global, 'Blob').mockImplementationOnce(() => ({
@@ -30,7 +30,7 @@ describe('<Nav />', () => {
       />
     )
 
-    userEvent.click(screen.getByLabelText('Download Markdown'))
+    await userEvent.click(screen.getByLabelText('Download Markdown'))
     expect(blobSpy).toHaveBeenCalled()
     expect(global.URL.createObjectURL).toHaveBeenCalledWith({ size: 80 })
     expect(setShowModalStub).toHaveBeenCalledWith(true)

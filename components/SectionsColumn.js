@@ -1,14 +1,5 @@
-import {
-  closestCenter,
-  DndContext,
-  KeyboardSensor,
-  MouseSensor,
-  TouchSensor,
-  useSensor,
-  useSensors,
-} from '@dnd-kit/core'
-import { restrictToVerticalAxis } from '@dnd-kit/modifiers'
-import { arrayMove, SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable'
+import { move } from '@dnd-kit/helpers'
+import { DragDropProvider } from '@dnd-kit/react'
 import { useEffect, useMemo, useState } from 'react'
 import useLocalStorage from '../hooks/useLocalStorage'
 import { SortableItem } from './SortableItem'
@@ -36,14 +27,6 @@ export const SectionsColumn = ({
   setTemplates,
   getTemplate,
 }) => {
-  const sensors = useSensors(
-    useSensor(MouseSensor),
-    useSensor(TouchSensor),
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
-    })
-  )
-
   const [pageRefreshed, setpageRefreshed] = useState(false)
   const [addAction, setAddAction] = useState(false)
   const [slugsFromPreviousSession, setSlugsFromPreviousSession] = useState([])
@@ -89,15 +72,7 @@ export const SectionsColumn = ({
   }, [selectedSectionSlugs])
 
   const handleDragEnd = (event) => {
-    const { active, over } = event
-    if (active.id !== over.id) {
-      setSelectedSectionSlugs((sections) => {
-        const oldIndex = sections.findIndex((s) => s === active.id)
-        const newIndex = sections.findIndex((s) => s === over.id)
-
-        return arrayMove(sections, oldIndex, newIndex)
-      })
-    }
+    setSelectedSectionSlugs((sections) => move(sections, event))
   }
 
   const onDeleteSection = (e, sectionSlug) => {
@@ -194,11 +169,11 @@ export const SectionsColumn = ({
 
   return (
     <div className="sections w-full md:w-64 lg:w-80">
-      <h3 className="px-1 text-sm font-medium border-b-2 border-transparent text-emerald-500 whitespace-nowrap focus:outline-none">
+      <h3 className="px-1 text-sm font-medium border-b-2 border-transparent text-emerald-500 whitespace-nowrap focus:outline-hidden">
         Sections
         {
           <button
-            className="focus:outline-none focus:ring-2 focus:ring-emerald-400 float-right hover:text-emerald-600 transition-colors"
+            className="focus:outline-hidden focus:ring-2 focus:ring-emerald-400 float-right hover:text-emerald-600 transition-colors"
             type="button"
             onClick={resetSelectedSections}
           >
@@ -214,35 +189,29 @@ export const SectionsColumn = ({
           </h4>
         )}
         <ul className="mb-12 space-y-3">
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            onDragEnd={handleDragEnd}
-            modifiers={[restrictToVerticalAxis]}
-          >
-            <SortableContext items={dedupedSelectedSlugs}>
-              {dedupedSelectedSlugs.map((s) => {
-                const template = getTemplate(s)
-                if (template) {
-                  return (
-                    <SortableItem
-                      key={s}
-                      id={s}
-                      section={template}
-                      focusedSectionSlug={focusedSectionSlug}
-                      setFocusedSectionSlug={setFocusedSectionSlug}
-                      onDeleteSection={onDeleteSection}
-                      onResetSection={onResetSection}
-                    />
-                  )
-                }
-              })}
-            </SortableContext>
-          </DndContext>
+          <DragDropProvider onDragEnd={handleDragEnd}>
+            {dedupedSelectedSlugs.map((s, index) => {
+              const template = getTemplate(s)
+              if (template) {
+                return (
+                  <SortableItem
+                    key={s}
+                    id={s}
+                    index={index}
+                    section={template}
+                    focusedSectionSlug={focusedSectionSlug}
+                    setFocusedSectionSlug={setFocusedSectionSlug}
+                    onDeleteSection={onDeleteSection}
+                    onResetSection={onResetSection}
+                  />
+                )
+              }
+            })}
+          </DragDropProvider>
         </ul>
 
         {sectionSlugs.length > 0 && (
-          <h4 className="mb-3 text-xs leading-6 text-gray-900 overflow-ellipsis">
+          <h4 className="mb-3 text-xs leading-6 text-gray-900 text-ellipsis">
             Click on a section below to add it to your readme
           </h4>
         )}
@@ -268,7 +237,7 @@ export const SectionsColumn = ({
                 return (
                   <li key={s}>
                     <button
-                      className="flex items-center w-full h-full py-2 pl-3 pr-6 bg-white rounded-md shadow cursor-pointer hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400 transition-colors"
+                      className="flex items-center w-full h-full py-2 pl-3 pr-6 bg-white rounded-md shadow-sm cursor-pointer hover:bg-gray-50 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400 transition-colors"
                       type="button"
                       onClick={(e) => onAddSection(e, s)}
                     >

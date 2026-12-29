@@ -37,7 +37,7 @@ describe('<EditorColumn />', () => {
     )
 
     const editor = await screen.findByLabelText('Markdown Editor')
-    userEvent.type(editor, 'test')
+    await userEvent.type(editor, 'test')
 
     expect(setTemplatesHandler).toHaveBeenCalledTimes(4)
     expect(editor).toHaveValue('test')
