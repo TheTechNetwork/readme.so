@@ -31,7 +31,7 @@ export default function Editor() {
     setFocusedSectionSlug(null)
   }, [])
 
-  const drawerClass = showDrawer ? '' : '-translate-x-full md:transform-none'
+  const drawerClass = showDrawer ? '' : '-translate-x-full md:translate-none'
 
   return (
     <div className="w-full h-full">
@@ -63,7 +63,7 @@ export default function Editor() {
       <DownloadModal showModal={showModal} setShowModal={setShowModal} />
       <div className="flex md:px-6 md:pt-6">
         <div
-          className={`flex flex-0 drawer-height absolute md:static p-6 md:p-0 bg-white md:bg-transparent shadow md:shadow-none z-10 md:z-0
+          className={`flex drawer-height absolute md:static p-6 md:p-0 bg-white md:bg-transparent shadow md:shadow-none z-10 md:z-0
         transform transition-transform duration-300 ease-out ${drawerClass}`}
         >
           <SectionsColumn

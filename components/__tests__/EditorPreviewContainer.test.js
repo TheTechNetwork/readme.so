@@ -14,7 +14,8 @@ describe('<EditorPreviewColumn />', () => {
     expect(container).toBeInTheDocument()
   })
 
-  it('should toggle preview/raw buttons', () => {
+  it('should toggle preview/raw buttons', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
     render(
       <EditorPreviewColumn
         templates={en_EN}
@@ -23,10 +24,10 @@ describe('<EditorPreviewColumn />', () => {
       />
     )
 
-    userEvent.click(screen.getByText(/Preview/))
+    await user.click(screen.getByText(/Preview/))
     expect(screen.getByText(/Preview/)).toHaveClass('text-emerald-500')
 
-    userEvent.click(screen.getByText(/Raw/))
+    await user.click(screen.getByText(/Raw/))
     expect(screen.getByText(/Raw/)).toHaveClass('text-emerald-500')
   })
 })

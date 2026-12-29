@@ -30,7 +30,7 @@ export default function RawPreview({ text }) {
   return (
     <div className="h-full relative">
       <button
-        className="absolute top-0 right-7 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400"
+        className="absolute top-0 right-7 rounded-sm focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400"
         type="button"
         aria-label={copySuccess ? 'Copied' : 'Copy to clipboard'}
         onClick={copyToClipBoard}
@@ -70,7 +70,7 @@ export default function RawPreview({ text }) {
       <textarea
         ref={textAreaRef}
         readOnly
-        className="h-full w-full resize-none bg-white focus:outline-none"
+        className="h-full w-full resize-none bg-white focus:outline-hidden"
         value={text}
       ></textarea>
     </div>

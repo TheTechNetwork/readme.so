@@ -38,14 +38,14 @@ export const Nav = ({
     <nav className="flex justify-between p-4 bg-gray-800 align-center w-full">
       <Link
         href="/"
-        className="focus:outline-none focus:ring-2 focus:ring-emerald-400 flex items-center"
+        className="focus:outline-hidden focus:ring-2 focus:ring-emerald-400 flex items-center"
       >
         <img className="w-auto h-12" src="readme.svg" alt="readme.so logo" />
       </Link>
       <div className="flex flex-row-reverse md:flex-row">
         {/* visible for sm only */}
         <button
-          className="focus:outline-none focus:ring-2 focus:ring-emerald-400"
+          className="focus:outline-hidden focus:ring-2 focus:ring-emerald-400"
           aria-label={isDrawerOpen ? 'Close menu' : 'Open menu'}
           onClick={onMenuClick}
         >
@@ -60,7 +60,7 @@ export const Nav = ({
         <button
           type="button"
           aria-label="Download Markdown"
-          className="flex flex-row relative items-center mr-4 md:mr-0 px-4 py-2 text-sm font-bold tracking-wide text-white border border-transparent rounded-md shadow-sm bg-emerald-500 hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-emerald-500"
+          className="flex flex-row relative items-center mr-4 md:mr-0 px-4 py-2 text-sm font-bold tracking-wide text-white border border-transparent rounded-md shadow-xs bg-emerald-500 hover:bg-emerald-400 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-emerald-500"
           onClick={downloadMarkdownFile}
         >
           <img className="w-auto h-6 cursor-pointer" src="download.svg" alt="Download" />

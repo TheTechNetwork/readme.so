@@ -18,20 +18,18 @@ describe('<RawPreview />', () => {
   })
 
   it('should copy and setCopy when clicking on copy button', async () => {
-    // Mock the clipboard API
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
+
+    // Mock the clipboard API, after user-event has put its own in place
     const writeText = jest.fn().mockResolvedValue(undefined)
-    Object.assign(navigator, {
-      clipboard: { writeText },
-    })
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
 
     render(<RawPreview text="test" />)
 
-    await act(async () => {
-      userEvent.click(screen.getByLabelText('Copy to clipboard'))
-    })
+    await user.click(screen.getByLabelText('Copy to clipboard'))
 
     expect(writeText).toHaveBeenCalledWith('test')
-    expect(screen.getByLabelText('Copied')).toBeInTheDocument()
+    expect(await screen.findByLabelText('Copied')).toBeInTheDocument()
 
     act(() => {
       jest.advanceTimersByTime(3000)

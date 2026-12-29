@@ -1,10 +1,62 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #d4d4d4;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #737373;
+  --color-gray-600: #525252;
+  --color-gray-700: #404040;
+  --color-gray-800: #262626;
+  --color-gray-900: #171717;
+  --color-gray-950: #0a0a0a;
+
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+  --color-emerald-950: #022c22;
+}
+
+/*
+  Tailwind CSS v4 changed the default border color, placeholder color and
+  button cursor. These styles keep what v3 did.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  ::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 :root {
-  --base-font-family: -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif,
-    'Apple Color Emoji', 'Segoe UI Emoji';
+  --base-font-family:
+    -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji';
   --base-colour: #24292e;
   --preview-border-color: #eaecef;
   --preview-table-border-color: #dfe2e5;
@@ -14,35 +66,27 @@
   --preview-code-bg: rgba(27, 31, 35, 0.05);
 }
 
-.full-screen {
-  height: calc(100dvh - 160px);
+@utility full-screen {
   height: calc(100vh - 160px); /* fallback for older browsers */
-}
 
-@supports (height: 100dvh) {
-  .full-screen {
+  @supports (height: 100dvh) {
     height: calc(100dvh - 160px);
   }
 }
 
-.drawer-height {
-  height: calc(100dvh - 4.5rem);
+@utility drawer-height {
   height: calc(100vh - 4.5rem); /* fallback for older browsers */
-}
 
-@supports (height: 100dvh) {
-  .drawer-height {
+  @supports (height: 100dvh) {
     height: calc(100dvh - 4.5rem);
   }
-}
 
-@screen md {
-  .drawer-height {
+  @variant md {
     height: unset;
   }
 }
 
-.preview-width {
+@utility preview-width {
   width: 80vw;
   max-width: 100%;
 }
@@ -237,4 +281,22 @@
     outline: 0;
     text-decoration: underline;
   }
+}
+
+/* Colours of the bar shown while changing pages. */
+#nprogress .bar {
+  z-index: 9999;
+  height: 4px;
+  background: var(--color-emerald-500);
+}
+
+#nprogress .peg {
+  box-shadow:
+    0 0 10px var(--color-emerald-500),
+    0 0 5px var(--color-emerald-500);
+}
+
+#nprogress .spinner-icon {
+  border-top-color: var(--color-emerald-500);
+  border-left-color: var(--color-emerald-500);
 }

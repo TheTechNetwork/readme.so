@@ -15,12 +15,12 @@ describe('<DownloadModal />', () => {
     expect(screen.getByText('Readme Generated!')).toBeInTheDocument()
   })
 
-  it('should call setShowModal(false) when closing the dialog', () => {
+  it('should call setShowModal(false) when closing the dialog', async () => {
     const setShowModalStub = jest.fn()
 
     render(<DownloadModal showModal={true} setShowModal={setShowModalStub} />)
 
-    userEvent.click(screen.getByText('Readme Generated!'))
+    await userEvent.click(screen.getByText('Readme Generated!'))
     // Dialog onClose is triggered by clicking backdrop or pressing Escape
     // The headlessui Dialog handles this internally
   })

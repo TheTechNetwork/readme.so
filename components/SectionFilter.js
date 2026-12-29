@@ -4,7 +4,7 @@ const SectionFilter = ({ searchFilter, setSearchFilter }) => {
       type="text"
       placeholder="Search for a section"
       aria-label="Search for a section"
-      className="mb-3 w-full py-2 pl-3 pr-6 bg-white rounded-md shadow focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400"
+      className="mb-3 w-full py-2 pl-3 pr-6 bg-white rounded-md shadow-sm focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400"
       data-testid="slugs-filter"
       value={searchFilter}
       onChange={(e) => setSearchFilter(e.target.value)}

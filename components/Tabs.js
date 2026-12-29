@@ -4,7 +4,7 @@ import { TAB } from '../utils/constants'
 const Tabs = ({ selectedTab, setSelectedTab }) => {
   return (
     <div className="flex">
-      <div className="flex flex-0 pb-3">
+      <div className="flex pb-3">
         <ColumnHeader.Tab
           isActive={selectedTab === TAB.EDITOR}
           className="flex-1"

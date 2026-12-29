@@ -1,16 +1,17 @@
+import 'nprogress/nprogress.css'
 import '../styles/globals.css'
 
-import { DefaultSeo } from 'next-seo'
+import Head from 'next/head'
+import { generateDefaultSeo } from 'next-seo/pages'
 
 import SEO from '../next-seo.config.js'
-import NextNProgress from 'nextjs-progressbar'
-import { emerald } from 'tailwindcss/colors'
+import { ProgressBar } from '../components/ProgressBar'
 
 const MyApp = ({ Component, pageProps }) => {
   return (
     <>
-      <NextNProgress color={emerald[500]} height={4} />
-      <DefaultSeo {...SEO} />
+      <ProgressBar />
+      <Head>{generateDefaultSeo(SEO)}</Head>
       <Component {...pageProps} />
     </>
   )
